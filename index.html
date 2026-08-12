@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Landing Page</title>
+        <style>
+            body{
+    margin:0;
+    padding:0;
+    text-align:center;
+    background-image:linear-gradient(blue, red);
+}
+.banner img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:block;
+}
+.container{
+    position:relative;
+    width:90%;
+    height:400px;
+    margin:auto;
+    border-radius:10px;
+    overflow:hidden;
+}
+#mainImage{
+    width:100%;
+    height:400px;
+    border-radius:10px;
+    object-fit:cover;
+}
+.btn{
+    position:absolute;
+    top:45%;
+    border:none;
+    padding:12px;
+    background-color:lightgray;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+.previous{
+    left:10px;
+}
+.next{
+    right:10px;
+}
+#thumbnail{
+    display:flex;
+    justify-content:center;
+    margin-top:20px;
+    gap:10px;
+    overflow-x:auto;
+}
+#thumbnail img{
+    width:150px;
+    height:100px;
+    object-fit:cover;
+    cursor:pointer;
+    border-radius:5px;
+    transition:0.3s;
+}
+.btn-next{
+    margin:25px;
+    cursor:pointer;
+    font-size:24px;
+    padding:10px 30px;
+}
+#thumbnail img:hover{
+    transform:scale(0.9);
+}
+</style>
+        </head>
+        <body>
+<div class="banner">
+    <img alt="Image" src="https://www.redfin.com/blog/wp-content/uploads/2023/12/New-York-City.jpg">
+</div>
+<h1>New York City</h1>
+<div class="container">
+    <img alt="New york" src="https://encrypted-tbn0.gstatic.com/imagesq=tbn:ANd9GcRW475awlK86QHXmFoR1sNMV1kMuA7oQNACA_UUBQVGkK_8eSOnMLH_orE&s=10" id="mainImage">
+    <button class="btn previous" onclick="plusSlides(-1)"><</button>
+    <button class="btn next" onclick="plusSlides(+1)">></button>
+    </div>
+    <div id="thumbnail"></div>
+<button class="btn-next" onclick="plusSlides(+1)">Next</button>
+       
+<script>
+    let images = [
+        "https://cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA3b2cqN1YsUT-YRX4-I161_v48kNtuc-S6MnrhH_Et8vE1tvl2dB9VaqB&s=10", "https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_415,q_65,w_560/v1/clients/newyorkstate/5232359e_e163_475c_abe3_0f20af112a8c_ae020bfc-a771-4564-87b7-479fbe55735d.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR77uk-GSTUS7YWRmaAqB-0KtI_Cmu1WwrNx551tTJIXw&s=10", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoYo8rWoC4a90PBMs3JHipEGEDs43DF7wFuhxFW3tfI4U-pmh0-MFbX-o_&s=10", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv7ptpjZH3qeVdYdFZtGlHdJ3Pk3wxOub3T5fFyfnQUJjjKqLkQ6PHNUpA&s=10", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKXpnInMQi4s3Mss5N5c1dbxH__kBCr3nNovrMH4ypKSXQsNEIgYGYYLeR&s=10"
+    ]
+
+    let slideIndex = 0;
+    document.getElementById("mainImage").src = images[0];
+
+    let thumbBox = document.getElementById("thumbnail");
+    for(let i = 0; i < images.length; i++){
+let picture = document.createElement("img");
+picture.src = images[i];
+picture.onclick = function(){
+    slideIndex = i;
+showSlide();
+}
+thumbBox.appendChild(picture)
+    }
+    
+function showSlide(){
+    document.getElementById("mainImage").src = images[slideIndex];
+}
+
+function plusSlides(n){
+    slideIndex = slideIndex + n;
+
+    if(slideIndex >= images.length){
+        slideIndex = 0;
+    }
+
+    if(slideIndex<0){
+slideIndex = images.length + 1;
+    }
+    showSlide();
+}
+
+    </script>
+            </body>
+            </html>
